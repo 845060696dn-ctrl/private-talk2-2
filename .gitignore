@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+wrangler.freedom8964.json
+lan-certs/
+out/
+.env
+.env.previous
+dist/integrity.json
+_site/

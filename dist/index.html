@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="匿名、临时、端对端加密的私密对话，不保存历史" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <title>隐匿对话</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="card-table.css" />
+  </head>
+  <body>
+    <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4-3 7-8 10-5-3-8-6-8-10V6z"/><path d="M8 12l3 3 5-6"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 3l18 18M10 5h2c6 0 10 7 10 7a19 19 0 01-4 4M6 6a20 20 0 00-4 6s4 7 10 7a10 10 0 005-1"/><path d="M9 9a4 4 0 005 5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6l6 6-6 6"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="15" cy="8" r="5"/><path d="M11 12L3 20v-4m4 0v-4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0114 0v3m1-17a4 4 0 010 8m2 3a5 5 0 013 5"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M7 5l-6 7 6 7m10-14l6 7-6 7m-3-16l-4 20"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5m4 2h7"/></symbol>
+      <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 10v6m14-6v6M7 9h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zm0 0a5 5 0 0 1 10 0M9 18v3m6-3v3M8 4l1.5 2m6.5-2-1.5 2"/></symbol><symbol id="i-shortcut" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zm-9 9l9 5 9-5m-18 4l9 5 9-5"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m13 5v-4c0-1-.3-2-1-2 4-.5 7-2 7-6 0-2-1-3-2-4 .3-1 .3-3 0-4-2 0-4 1-5 2a15 15 0 00-6 0C8 3 6 2 4 2c-.3 1-.3 3 0 4-1 1-2 2-2 4 0 4 3 5.5 7 6-1 1-1 2-1 3v3"/></symbol>
+    </defs></svg>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="回到开始" data-t-aria="brand.aria"><span class="brand-icon"><svg><use href="#i-lock"/></svg></span><span>Private <b>Talk</b><small data-t="title">隐匿对话</small></span></a>
+      <nav>
+        <button class="nav-link" type="button" data-open-privacy aria-label="隐私说明" data-t-aria="nav.privacy"><svg><use href="#i-shield"/></svg><span data-t="nav.privacy">隐私说明</span></button>
+        <a class="nav-link" href="help.html" aria-label="使用说明" data-t-aria="help"><svg><use href="#i-book"/></svg><span data-t="help">使用说明</span></a>
+        <a class="nav-link android-link" href="https://github.com/Freecode100Year/private-talk/releases?q=android&amp;expanded=true" target="_blank" rel="noopener noreferrer" aria-label="安卓 App" data-t-aria="android"><svg><use href="#i-android"/></svg><span data-t="android">安卓 App</span></a>
+        <a class="nav-link shortcut-link" href="https://www.icloud.com/shortcuts/196e890920d14049a2de8c813d5244d0" target="_blank" rel="noopener noreferrer" aria-label="iOS 捷径" data-t-aria="shortcut"><svg><use href="#i-shortcut"/></svg><span data-t="shortcut">iOS 捷径</span></a>
+        <a class="nav-link repo-link" href="https://github.com/Freecode100Year/private-talk" target="_blank" rel="noopener noreferrer" aria-label="GitHub" ><svg><use href="#i-github"/></svg><span data-t="repo">开源项目</span></a>
+        <select class="lang-select" id="langSelect" aria-label="界面语言" data-t-aria="lang.aria"></select>
+      </nav>
+    </header>
+
+    <main id="createStage">
+      <section class="hero">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-watermark" aria-hidden="true">PRIVATE<span> / TALK</span></div>
+        <div class="orbit" aria-hidden="true"><span class="orbit-cross"></span><span class="orbit-label">PRIVATE SPACE / 001</span></div>
+        <div class="hero-coordinates" aria-hidden="true"><span>01 / PRIVATE CHANNEL</span><span>ACCESS BY PASSPHRASE</span></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> PRIVATE GAME ROOMS · END-TO-END ENCRYPTED</div>
+            <h1 data-t-html="h1">只给知道<br /><span class="headline-secret">暗号的人<span class="cyan">。</span></span><br /><em>聊完，轻装离开。</em></h1>
+            <p class="hero-description" data-t-html="hero.desc">不交换身份，不建立关系链。<br />一个暗号，一间只属于此刻的房间。</p>
+            <div class="hero-ctas"><button class="primary-button quick-cta" id="quickPlay" type="button"><span><b data-t="lobby.quick">🎲 快速找一桌</b><small data-t="lobby.quickSub">和陌生人玩 · 公开桌</small></span></button><button class="private-cta" id="privateCta" type="button"><span><b data-t="lobby.private">🔒 私密房间</b><small data-t="lobby.privateSub">知道暗号的人才能进</small></span></button></div>
+            <div class="hero-tags"><span><svg><use href="#i-shield"/></svg><b data-t="tag.e2ee">端对端加密</b></span><span><svg><use href="#i-eye"/></svg><b data-t="tag.noSignup">无需注册</b></span><span><b data-t="tag.max">最多 25 人</b></span></div>
+            <div class="hero-note"><span class="short-line"></span><span data-t="hero.note">少一点痕迹，多一点自在。</span></div>
+          </div>
+
+          <section class="entry-card" aria-labelledby="entryTitle">
+            <div class="entry-card-top"><span class="overline">YOUR TABLE TONIGHT</span><svg><use href="#i-lock"/></svg></div>
+            <div class="tabs" role="tablist" aria-label="房间" data-t-aria="tabs.aria">
+              <button id="joinTab" type="button" role="tab" aria-selected="true" class="active" data-t="tab.join">加入房间</button>
+              <button id="createTab" type="button" role="tab" aria-selected="false" tabindex="-1" data-t="tab.create">创建房间</button>
+            </div>
+            <h2 id="entryTitle">知道暗号，就能相见。</h2>
+            <p id="entryDesc" class="muted">输入与你的朋友约定好的房间暗号。</p>
+            <p class="insecure-note" id="insecureNote" hidden data-t="insecure">这个网址不是 HTTPS，浏览器不允许网页加密，无法使用。请改用 https:// 开头的地址。</p>
+            <form id="createForm" novalidate>
+              <label for="roomName" data-t="form.label">房间暗号</label>
+              <div class="secret-input">
+                <svg><use href="#i-key"/></svg>
+                <input id="roomName" class="masked" maxlength="64" placeholder="输入房间暗号" data-t-ph="form.placeholder" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+                <button id="revealButton" class="icon-button" type="button" aria-pressed="false" aria-label="显示暗号" data-t-aria="reveal.show"><svg><use href="#i-eye"/></svg></button>
+              </div>
+              <button id="newPassButton" class="random-button" type="button" hidden><span data-t="form.new">生成另一个暗号</span> <span aria-hidden="true">↻</span></button>
+              <p id="passHint" class="input-hint">暗号就是钥匙，请通过可信的渠道分享。可以用任何语言的文字或数字，不能用符号。</p>
+              <p id="passError" class="input-error" role="alert" hidden></p>
+              <button id="createButton" class="primary-button" type="submit"><span id="entryButtonLabel">进入私密房间</span><svg><use href="#i-arrow"/></svg></button>
+            </form>
+            <div class="entry-meta"><span class="live-dot"></span><span data-t="entry.meta">无需手机号 · 无需昵称 · 无需账号</span></div>
+            <div class="card-divider"></div>
+            <button class="privacy-link" type="button" data-open-privacy><svg><use href="#i-shield"/></svg><span data-t="entry.privacy">我们如何保护你的对话</span><svg><use href="#i-chevron"/></svg></button>
+          </section>
+        </div>
+      </section>
+
+      <section class="lobby-panel" aria-labelledby="lobbyTitle">
+        <h2 id="lobbyTitle" data-t="lobby.title">🪑 正在等人的公开桌</h2>
+        <p data-t="lobby.hint">这里只列公开桌；私密房间永远不会出现在这里。</p>
+        <div id="lobbyList" aria-live="polite"><p class="lobby-empty" data-t="lobby.loading">正在看有没有人在等……</p></div>
+      </section>
+
+      <section class="shelf" aria-labelledby="shelfTitle">
+        <h2 id="shelfTitle" data-t="shelf.title">🎲 房间里能玩的游戏</h2>
+        <p data-t="shelf.hint">进房间后在「房间」侧栏开局；点卡片看详细规则。</p>
+        <div class="shelf-grid">
+          <button class="shelf-card main" type="button" data-rules="ww"><span class="icon">🐺</span><b data-t="game.name.ww">狼人杀</b><span data-t="shelf.ww">23 种板子 · 程序当法官，人人都玩</span><em data-players="ww"></em><i class="shelf-meta"><span data-minutes="ww"></span><span data-wait="ww"></span></i></button>
+          <button class="shelf-card" type="button" data-rules="spy"><span class="icon">🕵️</span><b data-t="game.name.spy">暗号潜伏</b><span data-t="shelf.spy">谁拿到了不一样的词？</span><em data-players="spy"></em><i class="shelf-meta"><span data-minutes="spy"></span><span data-wait="spy"></span></i></button>
+          <button class="shelf-card" type="button" data-rules="esc"><span class="icon">🔐</span><b data-t="game.name.esc">密电逃脱</b><span data-t="shelf.esc">全队合作，拼线索开三道锁</span><em data-players="esc"></em><i class="shelf-meta"><span data-minutes="esc"></span><span data-wait="esc"></span></i></button>
+          <button class="shelf-card" type="button" data-rules="tr"><span class="icon">🤝</span><b data-t="game.name.tr">密约交易所</b><span data-t="shelf.tr">守约还是背叛？五轮囚徒困境</span><em data-players="tr"></em><i class="shelf-meta"><span data-minutes="tr"></span><span data-wait="tr"></span></i></button>
+          <button class="shelf-card" type="button" data-rules="ld"><span class="icon">🎲</span><b data-t="game.name.ld">骗子骰</b><span data-t="shelf.ld">吹牛还是开？骰子谁也偷看不到</span><em data-players="ld"></em><i class="shelf-meta"><span data-minutes="ld"></span><span data-wait="ld"></span></i></button>
+          <button class="shelf-card" type="button" data-rules="sm"><span class="icon">🎯</span><b data-t="game.name.sm">秘密任务</b><span data-t="shelf.sm">暗中引导别人说出你的词</span><em data-players="sm"></em><i class="shelf-meta"><span data-minutes="sm"></span><span data-wait="sm"></span></i></button>
+        </div>
+      </section>
+
+      <section class="principles" aria-label="特点" data-t-aria="principles.aria">
+        <article><span class="principle-number">01 /</span><svg><use href="#i-shield"/></svg><div><h3 data-t="p1">内容只在你们之间</h3><p data-t="p1.body">浏览器内加密，服务器只转发密文。</p></div></article>
+        <article><span class="principle-number">02 /</span><svg><use href="#i-trash"/></svg><div><h3 data-t="p2">对话只属于此刻</h3><p data-t="p2.body">服务器不保存消息历史。</p></div></article>
+        <article><span class="principle-number">03 /</span><svg><use href="#i-code"/></svg><div><h3 data-t="p3">信任，来自透明</h3><p data-t="p3.body">开源免费，任何人都能自己部署。</p></div></article>
+      </section>
+
+      <section class="extras">
+        <div class="howto">
+          <h3 data-t="howto.title">任何时候，直接用网址进入房间</h3>
+          <p data-t-html="howto.body">在浏览器地址栏输入 <code class="origin-hash"></code>，在 <code>#</code> 后面加上房间暗号，回车就进入房间（暗号不能有符号）。把这个网址发给朋友，对方打开就进同一个房间。</p>
+          <p data-t-html="howto.example">例如：<code class="origin-example"></code></p>
+          <p class="fine" data-t="howto.history">关闭网页会自动清除本站缓存；地址栏输入过的网址会留在浏览器历史里，网页删不掉，建议用无痕 / 隐私窗口。</p>
+        </div>
+        <div class="howto">
+          <h3 data-t="selfhost.title">自己部署一份</h3>
+          <p class="selfhost" data-t-html="selfhost">开源（MIT 许可）：任何人都可以免费部署自己的一份，不用经过我们同意。<a href="https://github.com/Freecode100Year/private-talk#自己部署" target="_blank" rel="noopener noreferrer">部署方法</a></p>
+          <p class="fine" data-t="form.fine">暗号越短越容易被别人猜中，重要的谈话请用随机生成的。对方仍可能截图或复制消息。</p>
+        </div>
+      </section>
+
+      <footer>
+        <span>PRIVATE TALK <span class="footer-dot">·</span> <span data-t="title">隐匿对话</span></span>
+        <span data-t="footer.line">隐私始于你，也止于你。</span>
+        <button type="button" data-open-privacy><span data-t="footer.privacy">了解隐私边界</span> <span class="footer-arrow">↗</span></button>
+      </footer>
+    </main>
+
+    <main id="chatStage" class="hidden">
+      <div class="chat-shell no-game" data-tab="chat">
+        <nav class="mobile-room-tabs" id="mobileRoomTabs" aria-label="房间分页">
+          <button class="mobile-tab-btn active" id="tabChat" type="button" data-tab="chat">
+            <span data-t="tab.chat">聊天</span>
+            <span class="tab-badge" id="chatTabUnread" hidden>0</span>
+          </button>
+          <button class="mobile-tab-btn" id="tabGame" type="button" data-tab="game">
+            <span data-t="tab.game">游戏</span>
+          </button>
+          <button class="mobile-tab-btn" id="tabRoom" type="button" data-tab="room">
+            <span data-t="tab.room">房间</span>
+          </button>
+        </nav>
+        <aside class="room-sidebar" id="roomSidebar" aria-label="房间成员与操作" data-t-aria="side.aria">
+          <div class="sidebar-top"><span class="overline">CURRENT ROOM</span><button class="icon-button mobile-close" id="closeSidebar" type="button" aria-label="关闭房间信息" data-t-aria="side.close"><svg><use href="#i-close"/></svg></button></div>
+          <div class="sidebar-room-section" id="sidebarRoomSection">
+            <h2 id="chatRoomName"></h2>
+            <div class="room-status"><span class="live-dot"></span><span id="roomState">房间开放中</span></div>
+            <div class="sidebar-divider"></div>
+            <div class="members-heading"><span data-t="online">在线成员</span><b id="memberCount">0 / 25</b></div>
+            <ul class="members" id="memberList"></ul>
+            <p class="sidebar-note" id="lockState"></p>
+            <p class="sidebar-note" id="safetyNote" hidden></p>
+            <button class="secondary-button verify-button" id="verifyButton" type="button" hidden><span data-t="verify.button">我已核对安全码</span></button>
+            <label class="allow-old"><input type="checkbox" id="allowOld" /><span data-t="allowOld">允许旧版本（没有前向保密和签名）</span></label>
+          </div>
+          <div class="sidebar-game-section" id="sidebarGameSection">
+            <div class="judge-selector" id="judgeSelector">
+              <label for="judgeModeSelect" class="judge-selector-label" data-t="ww.judgeSelect">裁判</label>
+              <select id="judgeModeSelect" class="judge-select" aria-label="裁判方式" data-t-aria="ww.judgeSelect">
+                <option value="server" data-t="ww.judgeServer">服务器法官（推荐，人人都能玩）</option>
+                <option value="client" data-t="ww.judgeClient">开局者的页面（开局者可见全部身份）</option>
+              </select>
+            </div>
+            <div class="room-modes-list" id="roomModesList"></div>
+            <select id="wwBoard" aria-label="板子" data-t-aria="ww.board" class="compat-hidden"></select>
+            <input type="checkbox" id="wwSheriff" class="compat-hidden" />
+            <input type="checkbox" id="ldWild" class="compat-hidden" />
+            <p class="sidebar-note game-hint" id="gameHint"></p>
+            <button class="secondary-button game-start" id="rulesButton" type="button"><span data-t="rules.button">📖 游戏规则</span></button>
+          </div>
+          <div class="sidebar-room-actions">
+            <div class="sidebar-actions">
+              <button class="secondary-button" id="copyButton" type="button"><svg><use href="#i-copy"/></svg><span data-t="copy">复制房间链接</span></button>
+              <button class="secondary-button" id="qrButton" type="button"><svg><use href="#i-qr"/></svg><span data-t="qr">房间二维码</span></button>
+              <button class="secondary-button" id="lockButton" type="button" disabled><svg><use href="#i-lock"/></svg><span>锁定房间</span></button>
+            </div>
+            <details class="tips">
+              <summary data-t="tips.title">安全提示</summary>
+              <ul>
+                <li data-t="tips.1"></li>
+                <li data-t="tips.2"></li>
+                <li data-t="tips.3"></li>
+                <li data-t="tips.4"></li>
+                <li data-t="tips.5"></li>
+              </ul>
+            </details>
+          </div>
+          <div class="sidebar-bottom">
+            <div class="mini-shield"><svg><use href="#i-shield"/></svg><span data-t="tag.e2ee">端对端加密</span></div>
+            <p data-t-html="side.check">请核对在线人数。<br />知道暗号的人都能进入房间。</p>
+            <button class="back-to-chat" id="backToChat" type="button" data-t="side.back">返回聊天</button>
+            <button class="leave-button" id="leaveButton" type="button"><span data-t="leave">离开房间</span><svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </aside>
+
+        <section class="conversation" aria-label="聊天" data-t-aria="chat.aria">
+          <header class="conversation-header">
+            <div>
+              <button class="room-mobile-button" id="showSidebar" type="button" aria-label="查看房间成员和操作" data-t-aria="side.open"><svg><use href="#i-users"/></svg></button>
+              <div><h2 data-t="chat.title">此刻，只在这里。</h2><p><b class="live-dot" id="statusDot"></b><span id="statusText">正在连接…</span><span class="sep">·</span><span id="headCount"></span></p></div>
+            </div>
+            <div class="chat-actions">
+              <button class="clear-button" id="clearButton" type="button" title="清空本机屏幕上的消息和输入框（Esc）" data-t-title="clear.title"><svg><use href="#i-trash"/></svg><span data-t="clear">清屏</span><kbd>Esc</kbd></button>
+              <button class="clear-button panic-button" id="panicButton" type="button" title="立即离开房间并清空页面（连按两次 Esc）" aria-label="紧急离开" data-t-title="panic.title" data-t-aria="panic"><svg><use href="#i-close"/></svg><span data-t="panic">紧急离开</span></button>
+            </div>
+          </header>
+          <p class="public-note" id="publicNote" hidden></p>
+          <div class="ready-bar" id="readyBar" hidden>
+            <button class="primary-button ready-btn" id="readyButton" type="button" data-t="ready.button">准备</button>
+            <span class="ready-status-text" id="readyStatusText"></span>
+          </div>
+          <div class="vote-bar" id="voteBar" hidden>
+            <span class="vote-text" id="voteText"></span>
+            <div class="vote-actions">
+              <button class="primary-button vote-btn vote-agree" id="voteAgree" type="button" data-t="vote.agree">同意</button>
+              <button class="secondary-button vote-btn vote-decline" id="voteDecline" type="button" data-t="vote.decline">拒绝</button>
+            </div>
+            <span class="vote-tally" id="voteTally"></span>
+          </div>
+          <div class="chat-security"><svg><use href="#i-shield"/></svg><span data-t="chat.security">消息在浏览器里加密，服务器只转发密文、不保存历史。</span></div>
+          <section class="game-panel" id="gamePanel" hidden aria-live="polite">
+            <div class="card-table-host" id="cardTableHost" hidden><div id="cardTable"></div></div>
+            <div class="game-seats" id="gameSeats" aria-label="座位"></div>
+            <div class="ww-table" id="wwTable" hidden>
+              <div class="ww-top-bar">
+                <span class="ww-mode-badge" id="wwModeBadge">🐺 狼人杀</span>
+                <span class="ww-judge-badge" id="wwJudgeBadge">⚖️ 服务器法官</span>
+                <button class="ghost-button ww-view-toggle" id="wwViewToggle" type="button" data-t="ww.listMode">列表模式</button>
+              </div>
+              <div class="ww-arena" id="wwArena">
+                <div class="ww-seats-col ww-seats-left" id="wwSeatsLeft"></div>
+                <div class="ww-stage" id="wwStage">
+                  <div class="ww-stage-title" id="wwStageTitle"></div>
+                  <div class="ww-stage-sub" id="wwStageSub"></div>
+                  <div class="ww-stage-votes" id="wwStageVotes" hidden></div>
+                </div>
+                <div class="ww-seats-col ww-seats-right" id="wwSeatsRight"></div>
+              </div>
+              <div class="ww-confirm-dialog" id="wwConfirmDialog" hidden>
+                <div class="ww-confirm-box">
+                  <p class="ww-confirm-text" id="wwConfirmText"></p>
+                  <div class="ww-confirm-actions">
+                    <button class="primary-button" id="wwConfirmOk" type="button">确定</button>
+                    <button class="secondary-button" id="wwConfirmCancel" type="button">取消</button>
+                  </div>
+                </div>
+              </div>
+              <div class="ww-potion-panel" id="wwPotionPanel" hidden>
+                <div class="ww-potion-title" data-t="ww.potionPanel">女巫药水</div>
+                <div class="ww-potion-actions" id="wwPotionActions"></div>
+              </div>
+              <div class="ww-bottom-row" id="wwBottomRow">
+                <button class="ww-pass-button" id="wwPassButton" type="button" hidden data-t="ww.pass">结束发言（过）</button>
+              </div>
+              <div class="ww-mobile-chat" id="wwMobileChat">
+                <input class="ww-mobile-input" id="wwMobileInput" maxlength="500" placeholder="发消息…" spellcheck="false" />
+                <button class="ww-mobile-send" id="wwMobileSend" type="button">发送</button>
+              </div>
+              <div class="ww-settlement" id="wwSettlement" hidden>
+                <div class="ww-settlement-card">
+                  <div class="ww-replay-header">
+                    <span class="ww-replay-title" data-t="ww.replayTitle">游戏复盘</span>
+                    <div class="ww-settlement-winner" id="wwSettlementWinner"></div>
+                  </div>
+                  <div class="ww-settlement-grid ww-replay-grid" id="wwSettlementGrid">
+                    <div class="ww-replay-col ww-replay-left" id="wwReplaySeatsLeft"></div>
+                    <div class="ww-replay-timeline" id="wwReplayTimeline"></div>
+                    <div class="ww-replay-col ww-replay-right" id="wwReplaySeatsRight"></div>
+                  </div>
+                  <div class="ww-settlement-actions">
+                    <button class="primary-button" id="wwAgainBtn" type="button" data-t="game.again">再来一局</button>
+                    <button class="secondary-button" id="wwSwitchBtn" type="button" data-t="game.switch">换个游戏</button>
+                    <button class="ghost-button" id="wwBackChatBtn" type="button" data-t="ww.backToChat">回到聊天</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="game-head" id="gameHead"><strong id="gameTitle"></strong><span id="gamePlayers"></span></div>
+            <p id="gameLine"></p>
+            <div class="quick-emojis" id="quickEmojis" aria-label="快捷表情">
+              <button class="quick-emoji-btn" type="button" data-q="0" aria-label="👍">👍</button>
+              <button class="quick-emoji-btn" type="button" data-q="1" aria-label="😂">😂</button>
+              <button class="quick-emoji-btn" type="button" data-q="2" aria-label="😮">😮</button>
+              <button class="quick-emoji-btn" type="button" data-q="3" aria-label="😡">😡</button>
+              <button class="quick-emoji-btn" type="button" data-q="4" aria-label="🤔">🤔</button>
+              <button class="quick-emoji-btn" type="button" data-q="5" aria-label="👏">👏</button>
+            </div>
+            <div class="game-actions">
+              <button class="secondary-button" id="gameAgain" type="button" hidden data-t="game.again">再来一局</button>
+              <button class="secondary-button" id="gameSwitch" type="button" hidden data-t="game.switch">换个游戏</button>
+              <button class="ghost-button" id="gameVoteEnd" type="button" hidden data-t="vote.endBtn">提议结束本局</button>
+              <button class="secondary-button game-word" id="gameWord" type="button" data-t="game.holdButton">按住看我的词</button>
+              <span class="game-votes" id="gameVotes"></span>
+              <form class="esc-form" id="escForm" hidden autocomplete="off"><input id="escCode" inputmode="numeric" pattern="[0-9]*" maxlength="5" spellcheck="false" aria-label="密码" data-t-aria="esc.codeAria" /><button class="secondary-button" id="escTry" type="submit" data-t="esc.try">开锁</button></form>
+              <form class="esc-form tr-form" id="trForm" hidden autocomplete="off"><input id="trNote" maxlength="200" spellcheck="false" aria-label="纸条" data-t-aria="tr.noteAria" /><button class="secondary-button" id="trSend" type="submit" data-t="tr.noteSend">递纸条</button></form>
+              <form class="esc-form sm-form" id="smForm" hidden autocomplete="off"><select id="smWho" aria-label="猜谁" data-t-aria="sm.whoAria"></select><input id="smWord" maxlength="40" spellcheck="false" placeholder="猜他的词" data-t-ph="sm.guessPh" aria-label="猜的词" data-t-aria="sm.wordAria" /><button class="secondary-button" id="smGuess" type="submit" data-t="sm.guessBtn">揭穿</button></form>
+              <form class="esc-form ld-form" id="ldForm" hidden autocomplete="off"><select id="ldQ" aria-label="几个" data-t-aria="ld.qAria"></select><select id="ldF" aria-label="几点" data-t-aria="ld.fAria"></select><button class="secondary-button" id="ldBid" type="submit" data-t="ld.bidBtn">叫</button><button class="secondary-button ld-call" id="ldCall" type="button" data-t="ld.callBtn">开！</button></form>
+              <button class="ghost-button" id="gameRules" type="button" data-t="rules.panel">📖 规则</button>
+              <button class="ghost-button" id="gameEnd" type="button" hidden data-t="game.end">结束本局</button>
+              <button class="ghost-button" id="gameClose" type="button" hidden data-t="game.close">关闭</button>
+            </div>
+          </section>
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <div class="composer-area">
+            <div class="composer-tools">
+              <button class="room-tools-button" id="roomTools" type="button" aria-label="打开房间成员和操作" data-t-aria="side.open"><svg><use href="#i-users"/></svg><span data-t="side.button">房间</span></button>
+              <label><span class="ttl-label" data-t="ttl.label">本机自动清屏</span>
+                <select id="ttlSelect" aria-label="本机自动清屏" data-t-aria="ttl.label">
+                  <option value="0" data-t="ttl.0">不自动清屏</option>
+                  <option value="60" data-t="ttl.60">1 分钟</option>
+                  <option value="300" data-t="ttl.300">5 分钟</option>
+                  <option value="1800" data-t="ttl.1800">30 分钟</option>
+                </select>
+              </label>
+              <span id="charCount">0 / 500</span>
+            </div>
+            <form class="composer" id="messageForm">
+              <button class="pic-button" id="picButton" type="button" aria-label="发图片" data-t-aria="pic.button" disabled><svg><use href="#i-image"/></svg></button>
+              <input id="picInput" type="file" accept="image/*" hidden />
+              <textarea id="messageInput" rows="1" maxlength="1000" placeholder="说点什么，只给此刻的人听…" data-t-ph="input.placeholder" aria-label="消息内容" data-t-aria="input.aria" aria-describedby="composerStatus" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled></textarea>
+              <button class="send-button" id="sendButton" type="submit" aria-label="发送消息" disabled><svg><use href="#i-arrow"/></svg><span class="count"></span></button>
+            </form>
+            <p id="composerStatus" class="composer-status" role="status" aria-live="polite"></p>
+            <div class="composer-caption"><span data-t="caption.clear">清屏只清除此设备显示的内容。</span><span class="desktop-hint" data-t="caption.keys">Enter 发送 · Shift + Enter 换行</span></div>
+          </div>
+        </section>
+      </div>
+      <div class="drawer-scrim" id="drawerScrim" hidden></div>
+    </main>
+
+    <dialog id="privacyDialog" aria-labelledby="privacyTitle">
+      <div class="dialog-top"><span class="overline">PRIVACY, WITHOUT OVERPROMISING.</span><button class="icon-button" type="button" data-close aria-label="关闭" data-t-aria="qr.close"><svg><use href="#i-close"/></svg></button></div>
+      <div class="dialog-emblem"><svg><use href="#i-shield"/></svg></div>
+      <h2 id="privacyTitle" data-t="privacy.title">私密，需要清楚的边界。</h2>
+      <div class="privacy-points">
+        <div><b data-t="privacy.msg">消息内容</b><p data-t="privacy.msg.body"></p></div>
+        <div><b data-t="privacy.pass">房间暗号</b><p data-t="privacy.pass.body"></p></div>
+        <div><b data-t="privacy.history">聊天历史</b><p data-t="privacy.history.body"></p></div>
+        <div><b data-t="privacy.free">不审查</b><p data-t="privacy.free.body"></p></div>
+        <div><b data-t="privacy.device">设备与浏览器</b><p data-t="privacy.device.body"></p></div>
+      </div>
+      <p class="muted" data-t-html="privacy.more"></p>
+      <button class="primary-button" type="button" data-close><span data-t="privacy.ok">我了解了</span><svg><use href="#i-arrow"/></svg></button>
+    </dialog>
+
+    <dialog id="leaveDialog" aria-labelledby="leaveTitle">
+      <div class="dialog-top"><span class="overline">LEAVE THIS MOMENT.</span><button class="icon-button" type="button" data-close aria-label="关闭" data-t-aria="qr.close"><svg><use href="#i-close"/></svg></button></div>
+      <h2 id="leaveTitle" data-t="leave.title">结束这次对话？</h2>
+      <p class="muted" data-t="leave.body">离开后，本页的消息、输入内容和暗号都会清除。</p>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close data-t="leave.stay">继续对话</button><button class="primary-button" id="confirmLeave" type="button" data-t="leave">离开房间</button></div>
+    </dialog>
+
+    <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
+      <div class="dialog-top"><span class="overline">SCAN, IN PERSON.</span><button class="icon-button" type="button" id="qrX" aria-label="关闭" data-t-aria="qr.close"><svg><use href="#i-close"/></svg></button></div>
+      <h2 id="qrTitle" data-t="qr.title">扫码进入房间</h2>
+      <div class="qr-code" id="qrCode"></div>
+      <p class="qr-note" data-t="qr.note">二维码里含房间暗号：只给要邀请的人当面扫，不要截图或转发。</p>
+      <button class="primary-button" id="qrClose" type="button"><span data-t="qr.close">关闭</span><svg><use href="#i-arrow"/></svg></button>
+    </dialog>
+    <dialog class="rules-dialog quick-dialog" id="quickDialog" aria-labelledby="quickTitle">
+      <div class="dialog-top"><span class="overline">PUBLIC TABLES</span><button class="icon-button" type="button" id="quickX" aria-label="关闭" data-t-aria="quick.close"><svg><use href="#i-close"/></svg></button></div>
+      <h2 id="quickTitle" data-t="quick.title">🎲 快速找一桌</h2>
+      <p class="muted" data-t="quick.pick">想玩什么？有人在等的会让你直接坐下。</p>
+      <div class="quick-games" id="quickGames"></div>
+      <div hidden><select id="quickSeats"></select><button id="quickGo"><span id="quickGoLabel"></span></button></div>
+      <p class="quick-note" data-t="quick.note">公开桌：任何人都能进来，服务器也能看到这里的聊天和牌局；不要在公开桌说私密的事。人坐满就自动开局。</p>
+    </dialog>
+    <dialog class="rules-dialog" id="rulesDialog" aria-labelledby="rulesTitle">
+      <div class="dialog-top"><span class="overline">HOW TO PLAY</span><button class="icon-button" type="button" id="rulesX" aria-label="关闭" data-t-aria="rules.close"><svg><use href="#i-close"/></svg></button></div>
+      <h2 id="rulesTitle" data-t="rules.title">游戏规则</h2>
+      <select id="rulesPick" aria-label="选择要看规则的游戏" data-t-aria="rules.pickAria"></select>
+      <div class="rules-text" id="rulesText"></div>
+      <button class="primary-button" id="rulesClose" type="button"><span data-t="rules.close">关闭</span><svg><use href="#i-arrow"/></svg></button>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
